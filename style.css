@@ -1,0 +1,238 @@
+/* style.css — Professional theme with mobile responsiveness */
+
+/* --- NEW & IMPROVED CSS VARIABLES SECTION --- */
+:root {
+  /* Common Variables (These don't change between themes) */
+  --neon: #b300ff; /* neon violet */
+  --neon-2: #8a2be2;
+  --color-alert: #ff6b6b; /* Red for errors/alerts */
+  --max-width: 1180px;
+  --radius: 12px;
+
+  /* --- DEFAULT (DARK THEME) COLORS --- */
+  --bg: #04061a;
+  --text: #eaf3ff;
+  --muted: #9fb0cf;
+  --panel: linear-gradient(180deg, #071126, #04101a);
+  --glass: rgba(255, 255, 255, 0.03);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 16px;
+}
+a{
+  text-decoration:none;
+  color:var(--text);
+}
+/* --- LIGHT THEME OVERRIDES (Activates when body has class="theme-light") --- */
+body.theme-light {
+  --bg: #f7f8fb;
+  --text: #0b1220;
+  --muted: #5a657e;
+  --panel: linear-gradient(180deg, #ffffff, #f4f7fb);
+  --glass: #ffffff;
+  --border-subtle: #e6e9ef;
+}
+/* --- END OF NEW VARIABLES SECTION --- */
+
+/* ---------- Base layout ---------- */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+/* Use dynamic variables for body */
+body{transition:background 300ms ease,color 300ms ease,border 300ms ease;font-family:var(--font);color:var(--text);background:var(--bg);}
+.app{max-width:var(--max-width);margin:22px auto;padding:18px}
+
+/* header */
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px}
+h1{font-size:1.15rem;margin:0}
+.subtitle{margin:0;color:var(--muted);font-size:0.92rem}
+
+/* controls (Navigation Buttons) */
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600;color:white;background:#222;box-shadow:0 8px 30px rgba(0,0,0,0.45);transition:transform .14s,box-shadow .14s,border .2s; text-decoration: none; display: inline-block; text-align: center; white-space: nowrap;}
+.btn:active{transform:translateY(1px)}
+.btn.neon{background:linear-gradient(90deg,var(--neon),var(--neon-2));box-shadow:0 12px 40px rgba(179,0,255,0.16);text-shadow:0 2px 8px rgba(0,0,0,0.35)}
+.btn.neon.active {
+    box-shadow: 0 0 0 2px var(--neon), 0 0 15px var(--neon);
+    transform: scale(1.02);
+}
+.btn.ghost{background:transparent;border:1px solid var(--border-subtle);color:inherit}
+.btn.ghost:hover {
+    color: var(--neon);
+    border-color: var(--neon);
+    box-shadow: 0 0 5px rgba(179,0,255,0.2);
+}
+.btn.toggle{background:rgba(0,0,0,0.45);color:#fff}
+
+/* filters */
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.input-pill{display:flex;align-items:center;padding:8px 10px;border-radius:10px;background:var(--glass);transition:box-shadow 0.2s}
+body.theme-light .input-pill{border:1px solid var(--border-subtle)} /* Only need border for light theme */
+.input-pill:focus-within {
+    box-shadow: 0 0 0 2px var(--neon), 0 0 5px var(--neon-2);
+}
+.input-pill input{border:0;background:transparent;color:inherit;outline:none;width:280px}
+
+/* Style for the Min Mass Filter */
+.input-pill.min-mass-filter input {
+    width: 80px; 
+    text-align: right;
+    padding-right: 5px;
+}
+.input-pill .unit-label {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding-left: 5px;
+}
+
+.select-pill select{appearance:none;padding:8px 10px;border-radius:8px;background:transparent;border:1px solid var(--border-subtle);color:inherit;transition:border-color 0.2s}
+.select-pill select:hover{border:1px solid rgba(255,255,255,0.2);}
+body.theme-light .select-pill select{background:var(--glass)}
+
+/* content grid */
+.content{margin-top:16px}
+.list-view{display:grid;gap:14px}
+@media (min-width:640px){ .list-view{grid-template-columns:repeat(2, 1fr);} }
+@media (min-width:980px){ .list-view{grid-template-columns:repeat(3, 1fr);} }
+
+/* card */
+.card{
+    background:var(--panel); /* Dynamic panel background */
+    padding:14px;
+    border-radius:12px;
+    box-shadow:0 14px 40px rgba(2,6,23,0.6);
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    cursor:pointer;
+    transition:transform .2s;
+    color: var(--text); /* Dynamic text color */
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 45px rgba(2,6,23,0.8)}
+
+.thumb{width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,#061022,#081426);display:grid;place-items:center;font-size:24px}
+body.theme-light .thumb{background:linear-gradient(135deg,#e6e9ef,#f4f7fb)}
+.meta{flex:1}
+.meta h3{margin:0 0 6px 0}
+.meta p{margin:0;color:var(--muted);font-size:0.92rem}
+.tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.tag{background:var(--glass);padding:6px;border-radius:8px;font-size:0.82rem;color:var(--muted)}
+
+/* status/loading/modal */
+.empty{padding:20px;border-radius:10px;text-align:center;background:var(--glass);margin-top:12px}
+.loading-indicator {
+    padding: 10px; background: linear-gradient(90deg, var(--bg), rgba(4, 6, 26, 0.8));
+    border-left: 4px solid var(--neon); color: var(--neon); font-weight: 600; text-align: center;
+    border-radius: 8px; animation: pulse 1.5s infinite;
+}
+.error-message {
+    background: rgba(255, 107, 107, 0.1); border: 1px solid var(--color-alert);
+    color: var(--color-alert); padding: 15px; border-radius: 8px; margin-top: 15px;
+}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:60;background:linear-gradient(180deg, rgba(2,6,23,0.5), rgba(2,6,23,0.8))}
+.modal.open{display:flex}
+
+.modal-panel{
+    width:100%;
+    max-width:980px;
+    border-radius:14px;
+    padding:18px;
+    background:var(--panel); /* Dynamic panel background */
+    color:var(--text); /* Dynamic text color */
+    box-shadow:0 30px 80px rgba(2,6,23,0.8);
+    position:relative
+}
+.modal-close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+
+/* Modal Body Fix */
+.modal-body{
+    max-height:78vh;
+    overflow-y: auto; 
+    padding-top:8px;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+.modal-body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+/* End Fix */
+
+.pro-box{background:var(--glass);padding:12px;border-radius:10px;margin-top:12px;color:var(--muted)}
+.pro-box ul{margin:8px 0 0 0; padding-left: 20px;}
+.pro-box li{margin-bottom: 4px;}
+.small{font-size:0.92rem;color:var(--muted)}
+.small-note{font-size:0.85rem;color:var(--muted);margin-top:10px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body.space::before, body.space::after{
+  content:'';position:fixed;inset:0;pointer-events:none;background-image:
+  radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px),
+  radial-gradient(rgba(255,255,255,0.6) 0.8px, transparent 0.8px);
+  background-size:120px 120px, 200px 200px;opacity:0.55;mix-blend-mode:screen;animation: drift 180s linear infinite;
+}
+@keyframes drift{from{transform:translateY(0) translateX(0)}to{transform:translateY(-400px) translateX(300px)}}
+
+
+/* ==================================== */
+/* MOBILE RESPONSIVE STYLES */
+/* ==================================== */
+@media (max-width: 640px) {
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .controls {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+    .btn {
+        flex-grow: 1;
+        padding: 6px 8px;
+        font-size: 0.9rem;
+    }
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .input-pill {
+        width: 100%;
+    }
+    .input-pill input {
+        width: 100%;
+    }
+    .input-pill.min-mass-filter {
+        width: 100%; 
+    }
+    .input-pill.min-mass-filter input {
+        flex-grow: 1;
+        width: auto;
+        text-align: left;
+    }
+    .select-pill, .btn.ghost, .btn.toggle {
+        width: 100%;
+    }
+    .select-pill select {
+        width: 100%;
+    }
+    .list-view {
+        grid-template-columns: 1fr; 
+    }
+}
+@media (max-width: 480px) {
+    .app {
+        padding: 12px;
+    }
+    .controls {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+}
+h2 {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+}

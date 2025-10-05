@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planetary Defense Meteor Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌠</text></svg>">
+</head>
+<body class="theme-dark space">
+
+    <div class="app">
+        <header class="app-header">
+            <div class="brand">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" alt="Meteor Icon" class="logo">
+                <div>
+                    <h1>Planetary Defense Meteor Explorer</h1>
+                    <p class="subtitle">NASA Meteorite Landings Catalog & Impact Simulation Concepts</p>
+                <div class="controls">
+    <button id="btnLocations" class="btn ghost">📍 Location</button>
+    <button id="btnVelocity" class="btn ghost">⚡ Velocity</button>
+    <button id="btnInputParameters" class="btn neon" aria-current="false">💥 Input Parameter</button>
+    <button id="btnSimulationOutputs" class="btn neon" aria-current="false">📊 Simulation Outputs</button> 
+    <button id="btnPrevention" class="btn ghost">🛡️ Prevention</button>
+    <button id="btnExplanation" class="btn ghost">❓ Explanation</button>
+</div>
+        </header>
+        
+        <div class="filters">
+            <div class="input-pill">
+                <input type="search" id="search" placeholder="Search name, class, or year (e.g., 'Iron', '1990')">
+            </div>
+
+            <div class="select-pill">
+                <select id="filterType" aria-label="Filter by meteorite class">
+                    <option value="all">All Classes</option>
+                    <option value="iron">Iron 🔩</option>
+                    <option value="chondrite">Chondrite 🪨</option>
+                    <option value="achondrite">Achondrite 🛰️</option>
+                </select>
+            </div>
+
+            <div class="select-pill">
+                <select id="sortBy" aria-label="Sort order for results">
+                    <option value="massDesc">Sort by Mass (High)</option>
+                    <option value="recency">Sort by Recency</option>
+                    <option value="massAsc">Sort by Mass (Low)</option>
+                </select>
+            </div>
+
+            <div class="input-pill min-mass-filter">
+                <label for="minMass" class="visually-hidden">Minimum Mass</label>
+                <input type="number" id="minMass" placeholder="Min Mass (g)" value="0" min="0">
+                <span class="unit-label" id="minMassUnit">g</span>
+            </div>
+
+            <button id="toggleMassUnit" class="btn toggle">⚖️ Toggle Mass (g)</button>
+            <button id="toggleTheme" class="btn toggle">🌗 Toggle Theme</button>
+            <button id="refreshBtn" class="btn toggle">🔄 Refresh Data</button>
+        </div>
+
+        <div class="filters" style="margin-top: 8px;">
+            <div class="input-pill" style="flex: 1;">
+                <input type="search" id="topicSearch" placeholder="Search external topics (e.g., 'Bennu', 'DART', 'Chelyabinsk')">
+            </div>
+          <a href="https://data.nasa.gov/dataset/?q=asteroid" target="_blank"><button onclick="searchRelatedTopics()" class="btn ghost">🔎 Explore More</button></a>
+        </div>
+
+        <main class="content">
+            <div id="listView" class="list-view">
+                </div>
+            <div id="empty" class="empty" hidden>
+                Loading meteorite data...
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-panel">
+            <button id="modalClose" class="modal-close">&times;</button>
+            <div id="modalBody" class="modal-body">
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+       <h2>   Project Credits & About Us ✨
+         </h2>
+          
+      <b>    
+This application, Planetary Defense Meteor Explorer, was developed as a conceptual tool for exploring the fascinating world of meteorites and critical planetary defense strategies.
+
+        A Note from the Creators: Innovation from Christujyothi.
+        This application is more than just a tool; it is a labor of passion and learning, proudly brought to life by students of Christujyothi Public School. It represents our commitment to hands-on experience in science, technology, and software development.
+
+        We extend our sincere gratitude to the dedicated minds behind this project:
+
+        Master Alves Renjith & Devanath C Pradeep: The Visionary Designer, who shaped the aesthetic and user experience of the explorer.
+
+        Master Devanath C Pradeep, Vinayak S & Georgekutty Jaimon: The Guiding Director, whose direction and leadership ensured the successful completion and scope of the application.
+
+        Primary Data Sources & Technology
+Meteorite Data: Based on the official NASA Database of Asteroids & Meteorite Landings Catalog (Public API).
+
+        Concepts: Information on impact modeling, kinetic impactors, and deflection strategies is based on public data from the NASA Planetary Defense Coordination Office (PDCO).
+
+Technology: Developed using pure HTML, CSS, and JavaScript, focusing on a responsive, accessible, and user-friendly experience.
+</b>
+<p style="margin-top: 25px; font-style: italic;">
+Thank you for exploring our work. We hope this application inspires curiosity about science and technology!
+</p>
+          
+         
+          
+          
+</body>
+</html>
